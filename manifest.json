@@ -1,0 +1,13 @@
+{
+    "manifest_version": 3,
+    "name": "Kill YouTube Shorts",
+    "version": "1.0",
+    "description": "Permanently hides YouTube Shorts from all YouTube pages",
+    "content_scripts": [
+          {
+                  "matches": ["*://www.youtube.com/*", "*://youtube.com/*"],
+                  "css": ["kill-shorts.css"],
+                  "run_at": "document_start"
+          }
+    ]
+}
