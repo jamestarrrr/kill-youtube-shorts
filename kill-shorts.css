@@ -1,0 +1,55 @@
+/* KILL YOUTUBE SHORTS - Permanent Blocker */
+/* Hides Shorts from: sidebar, home feed, search, subscriptions, channel tabs */
+/* Uses CSS :has() selectors, injected at document_start so there's no flicker */
+
+/* ── Mini sidebar (collapsed state) ───────────────────────────────────────── */
+ytd-mini-guide-entry-renderer:has(a[title="Shorts"]),
+ytd-mini-guide-entry-renderer:has(a[href="/shorts/"]),
+ytd-mini-guide-entry-renderer:has(a[href="/shorts"]) {
+    display: none !important;
+}
+
+/* ── Full sidebar (expanded state) ────────────────────────────────────────── */
+ytd-guide-entry-renderer:has(a[title="Shorts"]),
+ytd-guide-entry-renderer:has(a[href="/shorts/"]),
+ytd-guide-entry-renderer:has(a[href="/shorts"]) {
+    display: none !important;
+}
+
+/* ── Home feed Shorts shelf ────────────────────────────────────────────────── */
+ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+ytd-rich-shelf-renderer[is-shorts],
+ytd-reel-shelf-renderer,
+ytd-rich-section-renderer:has(ytd-reel-shelf-renderer),
+ytd-rich-section-renderer:has([is-shorts]) {
+    display: none !important;
+}
+
+/* ── Shorts in search results ──────────────────────────────────────────────── */
+ytd-reel-item-renderer,
+ytd-video-renderer:has(a[href*="/shorts/"]),
+ytd-compact-video-renderer:has(a[href*="/shorts/"]) {
+    display: none !important;
+}
+
+/* ── Shorts filter chip ────────────────────────────────────────────────────── */
+yt-chip-cloud-chip-renderer:has(> yt-formatted-string[title="Shorts"]),
+yt-chip-cloud-chip-renderer[chip-style="STYLE_SHORTS"] {
+    display: none !important;
+}
+
+/* ── Shorts in home / subscription feed ───────────────────────────────────── */
+ytd-rich-item-renderer:has(a[href*="/shorts/"]) {
+    display: none !important;
+}
+
+/* ── Shorts thumbnail badge ────────────────────────────────────────────────── */
+ytd-thumbnail-overlay-time-status-renderer[overlay-style="SHORTS"] {
+    display: none !important;
+}
+
+/* ── Shorts tab on channel pages ───────────────────────────────────────────── */
+yt-tab-shape[tab-title="Shorts"],
+tp-yt-paper-tab:has([title="Shorts"]) {
+    display: none !important;
+}
